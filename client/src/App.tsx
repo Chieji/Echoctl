@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -6,14 +7,16 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
-function Router() {
+const Router = memo(() => {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route component={NotFound} />
     </Switch>
   );
-}
+});
+
+Router.displayName = "Router";
 
 function App() {
   return (
