@@ -5,15 +5,18 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { memo } from "react";
 
-function Router() {
+const Router = memo(() => {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route component={NotFound} />
     </Switch>
   );
-}
+});
+
+Router.displayName = "Router";
 
 function App() {
   return (
